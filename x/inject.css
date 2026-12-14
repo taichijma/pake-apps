@@ -1,0 +1,103 @@
+/* 只调整包含主导航的桌面侧栏，保留原生通知徽标。 */
+header[role="banner"] :is(div, section):has(nav[data-pake-nav]) {
+  justify-content: center !important;
+}
+header[role="banner"] :is(div, section):has(nav[data-pake-nav]) > :not(nav[data-pake-nav]):not(:has(nav[data-pake-nav])),
+div.sticky:has(> div > nav[data-pake-nav]) > :not(:has(> nav[data-pake-nav])),
+div.sticky > div:has(> nav[data-pake-nav]) > :not(nav),
+nav[data-pake-nav] > :not([data-pake-item]),
+main + aside,
+[data-testid="sidebarColumn"],
+[data-testid="DMDrawer"],
+[data-testid="chat-drawer"] {
+  display: none !important;
+}
+
+nav[data-pake-nav] {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: safe center !important;
+  height: 100dvh !important;
+  max-height: 100dvh;
+  overflow-y: auto;
+  margin: 0 !important;
+}
+
+nav[data-pake-nav] > [data-pake-link] {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-sizing: border-box;
+  height: 48px;
+  padding: 0 11px;
+  white-space: nowrap;
+  border-radius: 30px;
+  color: inherit;
+  font: 20px system-ui, sans-serif;
+  text-decoration: none;
+}
+[data-pake-nav] > [data-pake-item] { flex-shrink: 0; }
+[data-pake-link] svg {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+[data-pake-link]:hover { background: rgba(128, 128, 128, .15); }
+@media (max-width: 1264px) {
+  [data-pake-link] span { display: none; }
+}
+
+/* 收回右栏空间，聊天等独立布局保持原宽。 */
+div.grid:has(> main + aside) {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+div.grid:has(> div.grid > main + aside) {
+  grid-template-columns: auto minmax(0, var(--x-main-column-width, 600px)) !important;
+  justify-content: center;
+}
+main[role="main"]:has([data-testid="sidebarColumn"]) {
+  flex-grow: 1 !important;
+}
+main[role="main"] div:has(> [data-testid="primaryColumn"]):has(> [data-testid="sidebarColumn"]) {
+  width: min(600px, 100%) !important;
+  max-width: 100% !important;
+}
+
+/* 隐藏推广单元，包括滚动后动态载入的帖子。 */
+/* 虚拟列表需要能测量行高，保留 1px 避免广告位置留白。 */
+li[data-pake-ad] {
+  height: 1px !important;
+  overflow: hidden !important;
+}
+li[data-pake-ad] > *,
+:is(li, [data-testid="cellInnerDiv"], article):has(:is(
+  [data-promoted="true"], [data-ad-id], [aria-label="Promoted"], [aria-label="广告"],
+  [data-testid="placementTracking"], [data-testid*="promoted" i],
+  [data-testid="adMetadata"], [data-testid="adIndicator"]
+)),
+[data-testid="placementTracking"] {
+  display: none !important;
+}
+
+/* 仅隐藏操作栏里的数字，保留图标、按钮和无障碍名称。 */
+article[data-testid="tweet"] :is(
+  [data-testid="reply"], [data-testid="retweet"], [data-testid="unretweet"],
+  [data-testid="like"], [data-testid="unlike"]
+) :is([data-testid="app-text-transition-container"], span:not(:has(svg))),
+article :is([data-engagement-action="reply"], [data-engagement-action="retweet"], [data-engagement-action="like"]) .x-engagement-pill > svg + span,
+article [role="group"] > div:has(> a[href$="/analytics"]),
+article span[aria-hidden="true"]:has(+ a[href$="/analytics"]),
+article a[href$="/analytics"],
+article[data-testid="tweet"] [data-testid="viewCount"] {
+  display: none !important;
+}
+
+/* 详情页的浏览量通常紧跟发布时间和分隔符。 */
+article[data-testid="tweet"] a:has(> time) ~ :is(div, span):has(> span):not(:has(a, button, svg)),
+article[data-testid="tweet"] a:has(> time) + span:has(+ div > span) {
+  display: none !important;
+}

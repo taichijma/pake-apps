@@ -1,0 +1,231 @@
+/* 保留原站的导航入口及其弹窗。 */
+.bili-header__banner,
+.bili-header__channel,
+.bili-feed4 .header-channel,
+.bili-feed4 .fixed-channel-shim,
+.bili-header .left-entry-main > :not(.home-page-entry, .home-page-panel-entry),
+.bili-header :is(.home-page-entry, .home-page-panel-entry) :is(.trigger-text, .trigger-arrow, .big-logo__switch),
+.bili-header .right-entry__main > :is(.vip-entry, .history-entry, .right-upload-entry),
+.bili-header .right-entry__item:has(> [data-idx="history"], > [data-idx="creation"], > a[href*="//member.bilibili.com/platform/home"]),
+.bili-header .right-entry__loading,
+.bili-header .header-avatar-unlogin-wrap:not(:hover, :focus-within) .v-popover,
+.bili-header .nav-search-panel .trending,
+.bili-header .center-search-container:has(.nav-search-input:placeholder-shown) .nav-search-panel {
+  display: none !important;
+}
+
+.bili-header.bili-header--large {
+  height: 64px !important;
+  min-height: 0 !important;
+}
+
+.bili-header .bili-header__bar {
+  background: var(--bg1, white) !important;
+  color: var(--text1, #18191c) !important;
+}
+
+.bili-header .bili-header__bar :is(.right-entry__item-trigger, .left-entry__item-trigger) {
+  color: var(--text1, #18191c) !important;
+  text-shadow: none !important;
+}
+
+.bili-header :is(.left-entry, .right-entry, .left-entry-main, .right-entry__main) {
+  width: auto !important;
+  min-width: 0 !important;
+  flex: none !important;
+}
+
+.bili-header .home-page-entry .trigger-icon {
+  width: 36px !important;
+  height: 36px !important;
+  color: #00aeec !important;
+}
+
+.bili-header .center-search-container {
+  max-width: 520px !important;
+  flex: 1 !important;
+}
+
+.bili-header #nav-searchform {
+  background: var(--graph_bg_regular, #f6f7f8) !important;
+  border: 1px solid var(--line_regular, #e3e5e7) !important;
+  border-radius: 8px !important;
+}
+
+/* 轮播和右侧四张卡片与下方视频共享网格。 */
+.bili-feed4 .recommended-swipe,
+.bili-feed4 .recommended-swipe ~ .feed-card:nth-child(-n+5),
+.bili-feed4 :is(.floor-single-card, .feed-card, .bili-video-card, .bili-feed-card):has(
+  a[href*="//live.bilibili.com/"],
+  a[href^="//cm.bilibili.com/"],
+  a[href^="https://cm.bilibili.com/"]
+),
+.bili-feed4 .feed-roll-btn {
+  display: none !important;
+}
+
+/* 仅在等待视频页响应时显示，不拦截点击。 */
+.bili-feed4[data-pake-opening]::after {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 2147483647;
+  height: 3px;
+  background: #00aeec;
+  pointer-events: none;
+  transform-origin: left;
+  animation: pake-opening 1.6s ease-out forwards;
+}
+
+@keyframes pake-opening {
+  from { transform: scaleX(.12); }
+  to { transform: scaleX(.92); }
+}
+
+/* 按下时反馈到封面，松开确认跳转后才显示加载动画。 */
+@media (prefers-reduced-motion: no-preference) {
+  .bili-feed4 .bili-video-card__image {
+    transition: scale 100ms ease-out;
+  }
+
+  .bili-feed4 .bili-video-card:has(a[href*="/video/"]:active):not(:has(.bili-watch-later--wrap:active)) .bili-video-card__image {
+    scale: .975;
+  }
+}
+
+.bili-feed4 [data-pake-loading] .bili-video-card__image--link {
+  position: relative;
+  cursor: progress;
+}
+
+.bili-feed4 [data-pake-loading] .bili-video-card__image--link::before,
+.bili-feed4 [data-pake-loading] .bili-video-card__image--link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 32%);
+}
+
+.bili-feed4 [data-pake-loading] .bili-video-card__image--link::after {
+  width: 26px;
+  height: 26px;
+  margin: auto;
+  border: 3px solid rgb(255 255 255 / 45%);
+  border-top-color: white;
+  border-radius: 50%;
+  background: transparent;
+  animation: pake-spin .7s linear infinite;
+}
+
+@keyframes pake-spin {
+  to { transform: rotate(1turn); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bili-feed4[data-pake-opening]::after,
+  .bili-feed4 [data-pake-loading] .bili-video-card__image--link::after { animation: none; }
+}
+
+.bili-feed4 .recommended-container_floor-aside > .container {
+  margin-top: 16px !important;
+  row-gap: 28px !important;
+}
+
+.bili-feed4 .recommended-container_floor-aside > .container > :is(.feed-card, .floor-single-card, .bili-video-card, .bili-feed-card) {
+  margin-top: 0 !important;
+}
+
+/* 播放页只保留主栏，隐藏右侧弹幕列表、选集和推荐等模块。 */
+.video-container-v1 > .right-container,
+.video-container-v1 :is(.ad-report, .ad-floor-exp),
+.video-container-v1:has(#pake-danmaku) .bpx-player-sending-area,
+#comment :is(.reply-avatar, .sub-reply-avatar, .user-face) {
+  display: none !important;
+}
+
+/* 标题右侧保留原生作者信息和关注操作。 */
+.video-container-v1 .video-info-meta,
+.video-info-container .up-panel-container :is(.up-description, .send-msg, .charge-btn-loaded, .new-charge-btn),
+.video-toolbar-right :is(.video-complaint, .video-note, .video-tool-more),
+.video-tool-more-dropdown .video-use-phone {
+  display: none !important;
+}
+
+.video-container-v1 .video-info-container,
+.video-info-container :is(.up-info--right, .up-info-container) {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px;
+  height: auto !important;
+  padding: 0 !important;
+}
+
+.video-container-v1 .video-info-container {
+  min-height: 68px;
+  justify-content: space-between;
+}
+
+.video-info-container .video-info-title {
+  min-width: 0;
+  flex: 1;
+}
+
+.video-info-container :is(.up-panel-container, .up-info--right, .up-info__btn-panel, .upinfo-btn-panel, .up-info__detail, .up-detail, .up-detail-top, .up-info-container) {
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.video-info-container .follow-btn {
+  width: auto !important;
+  padding: 0 12px !important;
+  white-space: nowrap;
+}
+
+.video-toolbar-right > .video-watchlater {
+  display: flex !important;
+  align-items: center;
+  width: auto !important;
+  padding: 0 !important;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+#pake-danmaku {
+  display: flex;
+  flex: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--text2, #61666d);
+  cursor: pointer;
+}
+
+#pake-danmaku svg {
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+}
+
+#pake-danmaku[aria-pressed="true"] svg:last-child,
+#pake-danmaku[aria-pressed="false"] svg:first-child {
+  display: none;
+}
+
+#pake-danmaku:hover,
+#pake-danmaku[aria-pressed="true"] {
+  color: var(--brand_blue, #00aeec);
+}
+
+.video-info-container .up-name {
+  max-width: 12em !important;
+  width: max-content !important;
+}
+
+.video-info-container .up-panel-container {
+  flex: none;
+}
