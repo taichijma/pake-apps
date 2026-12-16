@@ -195,6 +195,31 @@
   cursor: pointer;
 }
 
+/* 已加入稍后再看时转为品牌色，与原站其他已操作状态一致。 */
+.video-toolbar-right > .video-watchlater:has(.ops-watch-later.added) {
+  color: var(--brand_blue, #00aeec);
+}
+
+.pake-tip {
+  position: fixed;
+  z-index: 2147483647;
+  transform: translate(-50%, calc(-100% - 8px));
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 80%);
+  color: #fff;
+  font-size: 13px;
+  line-height: 18px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 120ms;
+}
+
+.pake-tip[data-show] {
+  opacity: 1;
+}
+
 #pake-danmaku {
   display: flex;
   flex: none;

@@ -1,4 +1,9 @@
-/* 只调整包含主导航的桌面侧栏，保留原生通知徽标。 */
+/* 隐藏左侧导航的未读数字和蓝点。 */
+nav[data-pake-nav] [data-pake-item] span.bg-btn-brand.rounded-full {
+  display: none !important;
+}
+
+/* 只调整包含主导航的桌面侧栏。 */
 header[role="banner"] :is(div, section):has(nav[data-pake-nav]) {
   justify-content: center !important;
 }
@@ -100,4 +105,11 @@ article[data-testid="tweet"] [data-testid="viewCount"] {
 article[data-testid="tweet"] a:has(> time) ~ :is(div, span):has(> span):not(:has(a, button, svg)),
 article[data-testid="tweet"] a:has(> time) + span:has(+ div > span) {
   display: none !important;
+}
+
+/* J/K 焦点跟随 X 的文字颜色，兼容网站与系统主题不一致的情况。 */
+main :is([role="article"][data-navigation-stop], article[data-testid="tweet"]):focus-visible {
+  outline: 2px solid color-mix(in srgb, currentColor 65%, transparent) !important;
+  outline-offset: -2px !important;
+  background-color: color-mix(in srgb, currentColor 8%, transparent) !important;
 }

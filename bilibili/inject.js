@@ -52,6 +52,21 @@
   }
 
   const initialized = new WeakSet();
+  const tipped = new WeakSet();
+  let tip, tipTimer;
+  // 原站把操作提示挂在我们已隐藏的「更多」按钮上，会被定位到屏幕外，这里改为显示在目标上方。
+  function showTip(text, target) {
+    if (!text) return;
+    tip ||= document.body.appendChild(document.createElement('div'));
+    tip.className = 'pake-tip';
+    const rect = target.getBoundingClientRect();
+    tip.textContent = text;
+    tip.style.left = rect.left + rect.width / 2 + 'px';
+    tip.style.top = rect.top + 'px';
+    tip.setAttribute('data-show', '');
+    clearTimeout(tipTimer);
+    tipTimer = setTimeout(() => tip.removeAttribute('data-show'), 1200);
+  }
   // B 站给播放器和主栏分别设置宽度，宽屏时两者相差一个侧栏。
   const layout = new ResizeObserver(([entry]) => {
     const column = entry.target.closest('.left-container');
@@ -120,6 +135,10 @@
     const later = document.querySelector('.video-tool-more-dropdown .video-watchlater');
     const actions = document.querySelector('.video-toolbar-right');
     if (actions && later) actions.append(later);
+    if (later && !tipped.has(later)) {
+      tipped.add(later);
+      later.__vue__?.$on('watchlaterCallback', text => showTip(text, later));
+    }
   }
   new MutationObserver(records => {
     for (const record of records) {
